@@ -170,6 +170,7 @@ gw.charge(ctx, 0.02, "LLM tokens")   # model spending counts against the same bu
 - Over stdio there is no approver yet, so `approve` tools are always refused. Next step: MCP elicitation (the client asks the user) or an approval queue.
 - Secret detection is three regular expressions and token counts are estimated from text length; a real deployment needs a proper data classifier and the model's tokenizer.
 - The approver is a function call. In a real platform it is an asynchronous request (chat message, ticket) with a timeout.
+- The evaluation gold set is 9 hand-written cases with string or state checks, on simulated tools. It is a regression set, not a benchmark: it separates a 1.7B from a 14B model, not two close models. On it, efficiency mostly follows success, because the small model fails by skipping tools rather than by extra calls.
 
 ## Next
 
