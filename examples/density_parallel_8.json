@@ -1,0 +1,106 @@
+{
+  "config": {
+    "base_url": "http://127.0.0.1:8060/v1",
+    "model": "Qwen3-1.7B-GGUF",
+    "agents": "1,4,16,32",
+    "steps": 3,
+    "tool_wait": 1.0,
+    "slots": 8,
+    "max_tokens": 32,
+    "out": "examples/density_parallel_8.json"
+  },
+  "results": [
+    {
+      "agents": 1,
+      "mode": "priority",
+      "wall_s": 8.4,
+      "llm_calls_per_s": 0.36,
+      "tokens_per_s": 9.7,
+      "interactive_p50_s": 1.94,
+      "interactive_p95_s": 1.99,
+      "llm_only_p50_s": 1.94
+    },
+    {
+      "agents": 1,
+      "mode": "fifo",
+      "wall_s": 7.2,
+      "llm_calls_per_s": 0.42,
+      "tokens_per_s": 11.2,
+      "interactive_p50_s": 1.45,
+      "interactive_p95_s": 1.6,
+      "llm_only_p50_s": 1.45
+    },
+    {
+      "agents": 4,
+      "mode": "priority",
+      "wall_s": 9.5,
+      "llm_calls_per_s": 1.27,
+      "tokens_per_s": 30.4,
+      "interactive_p50_s": 1.99,
+      "interactive_p95_s": 2.79,
+      "batch_p50_s": 2.05,
+      "batch_p95_s": 2.57,
+      "llm_only_p50_s": 2.02
+    },
+    {
+      "agents": 4,
+      "mode": "fifo",
+      "wall_s": 8.8,
+      "llm_calls_per_s": 1.37,
+      "tokens_per_s": 32.8,
+      "interactive_p50_s": 1.9,
+      "interactive_p95_s": 2.09,
+      "batch_p50_s": 1.8,
+      "batch_p95_s": 2.46,
+      "llm_only_p50_s": 1.83
+    },
+    {
+      "agents": 16,
+      "mode": "priority",
+      "wall_s": 25.9,
+      "llm_calls_per_s": 1.85,
+      "tokens_per_s": 43.6,
+      "interactive_p50_s": 4.76,
+      "interactive_p95_s": 5.92,
+      "batch_p50_s": 7.21,
+      "batch_p95_s": 9.41,
+      "llm_only_p50_s": 4.21
+    },
+    {
+      "agents": 16,
+      "mode": "fifo",
+      "wall_s": 19.8,
+      "llm_calls_per_s": 2.43,
+      "tokens_per_s": 57.2,
+      "interactive_p50_s": 4.5,
+      "interactive_p95_s": 5.69,
+      "batch_p50_s": 5.01,
+      "batch_p95_s": 6.22,
+      "llm_only_p50_s": 2.87
+    },
+    {
+      "agents": 32,
+      "mode": "priority",
+      "wall_s": 40.0,
+      "llm_calls_per_s": 2.4,
+      "tokens_per_s": 55.5,
+      "interactive_p50_s": 3.63,
+      "interactive_p95_s": 5.32,
+      "batch_p50_s": 9.82,
+      "batch_p95_s": 17.85,
+      "llm_only_p50_s": 3.39
+    },
+    {
+      "agents": 32,
+      "mode": "fifo",
+      "wall_s": 36.2,
+      "llm_calls_per_s": 2.65,
+      "tokens_per_s": 61.4,
+      "interactive_p50_s": 10.45,
+      "interactive_p95_s": 11.26,
+      "batch_p50_s": 10.9,
+      "batch_p95_s": 12.14,
+      "llm_only_p50_s": 2.96
+    }
+  ]
+}

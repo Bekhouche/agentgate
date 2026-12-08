@@ -74,7 +74,21 @@ What it shows:
 - **Priority keeps interactive agents usable under load:** at 16 agents their p95 step time is 3.6 s against 15.9 s with FIFO, about 4x better, at the cost of the batch agents. Total throughput is unchanged: priority moves the waiting, it does not remove it.
 - **Measure before you trust a number:** the first runs showed about 3 s per call. The server reported 0.11 s to the first token. The gap was Windows resolving `localhost` to IPv6 first; `127.0.0.1` cut a short call from 2.86 s to 0.15 s.
 
-Next: raise the server's parallel decoding slots (continuous batching) and rerun, to see how far throughput grows before latency breaks the target.
+### Continuous batching
+
+Lemonade starts llama.cpp with `--parallel 1`: one request is decoded at a time. To see what batching buys, the same `llama-server` binary and model ran with `--parallel` 1, 4 and 8 (gate slots set to match), 32 agents ([1](examples/density_parallel_1.json), [4](examples/density_parallel_4.json), [8](examples/density_parallel_8.json)):
+
+| `--parallel` | LLM calls/s (FIFO) | One call, p50 | Interactive p95, priority | Interactive p95, FIFO |
+|---:|---:|---:|---:|---:|
+| 1 | 0.80 | 1.3 s | 8.1 s | 46.7 s |
+| 4 | 2.09 | 1.9 s | 3.8 s | 14.6 s |
+| 8 | 2.65 | 3.0 s | 5.3 s | 11.3 s |
+
+- **Batching gives about 3.3x the throughput at 8 slots**, but each call gets slower (1.3 s to 3.0 s): the GPU serves more agents, each one waits longer per call. Most of the gain comes from 1 to 4 slots; 4 to 8 adds about 27%.
+- **Batching and priority solve different problems:** batching raises capacity, priority decides who waits when capacity runs out. At 8 slots the best interactive p95 is no longer with priority, because 8 slots already absorb most of the queue.
+- For many agents on one local server, the first setting to change is the server's parallel slots, not the agents.
+
+Each setting ran once; treat the numbers as indicative, not as a benchmark.
 
 ## MCP proxy
 
