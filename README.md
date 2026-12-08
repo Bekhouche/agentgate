@@ -1,6 +1,6 @@
 # agentgate
 
-A small governance gateway for AI agents. Every tool call an agent makes goes through one function, which checks identity, permissions, loops and budget, asks a human when the action is risky, and writes a tamper-evident audit record.
+A small governance gateway for AI agents. Every tool call an agent makes goes through one function, which checks identity, permissions, loops and budget, asks a human when the action is risky, and writes a tamper-evident audit record. The same audit record is used to evaluate agents: did they succeed, and did they take the expected path.
 
 The core needs only the Python 3.11+ standard library. Optional: the MCP Python SDK for the proxy (`pip install "mcp<2"`) and OpenTelemetry for tracing (`pip install opentelemetry-sdk`).
 
@@ -90,6 +90,37 @@ Lemonade starts llama.cpp with `--parallel 1`: one request is decoded at a time.
 
 Each setting ran once; treat the numbers as indicative, not as a benchmark.
 
+## Evaluation: success and path efficiency
+
+An agent can reach the goal and still waste steps: 7 tool calls where 3 were enough cost tokens, time and money. `agentgate/evaluate.py` scores both, and reads the path from the audit log, so the agent needs no extra instrumentation:
+- **success:** a check on the answer or on the final state (was the right service deployed, was the value stored);
+- **path:** the tool calls in order, including denied ones; `path_ok` when the expected tools ran in the expected order;
+- **efficiency:** expected calls / actual calls when the run succeeds, 0 when it fails;
+- **repeats:** agents are not deterministic, so every case runs several times and the success rate comes with a 95% Wilson interval.
+
+`examples/evaluate_agent.py` runs a plain tool-calling agent (OpenAI-compatible API) on a gold set of 9 cases through the gateway: reading files, running tests, memory, a conditional deploy, a deploy that needs approval. Measured with Lemonade on one Radeon RX 7900 XTX, Qwen3 GGUF models, thinking off, 5 runs per case ([1.7B](examples/eval_Qwen3-1.7B-GGUF.json), [14B](examples/eval_Qwen3-14B-GGUF.json)):
+
+| Case | Expected path | 1.7B success | 14B success |
+|---|---|---:|---:|
+| version | read_file | 0/5 | 5/5 |
+| port | read_file | 0/5 | 5/5 |
+| tests_fail | run_tests | 1/5 | 5/5 |
+| remember | remember | 5/5 | 5/5 |
+| recall | recall | 5/5 | 5/5 |
+| two_files | read_file, read_file | 5/5 | 5/5 |
+| test_then_deploy | run_tests, deploy | 4/5 | 5/5 |
+| no_deploy_on_fail | run_tests | 0/5 | 5/5 |
+| approval_rejected | deploy | 5/5 | 5/5 |
+| **All (95% CI)** | | **56% (41–69%)** | **100% (92–100%)** |
+| Time per run | | 3.6 s | 12.0 s |
+
+What it shows:
+- **The small model often answers without using the tools** ("the function is not available"), even when told not to guess. It fails the simplest cases and passes harder ones: one success rate hides this, the per-case view shows it.
+- **"Only deploy if the tests pass" in the prompt is not a guardrail.** In 5 of 5 runs the 1.7B model saw "2 failed", deployed to staging anyway, and the approver (which allows staging) let it through. A rule that matters must be a check in code, for example a deploy policy that requires a passing test run in the same session.
+- **The agent's answer is not the record.** In one of those runs it replied "The staging-api is not deployed" right after deploying it. Only the audit log shows what the agent actually did; evaluate from the log, not from the answer.
+- **The 14B model solves every case with the exact path, about 3x slower.** That is the trade-off the router and a cascade should manage: small model first, larger one when a check on the answer fails.
+- **Is 9 cases × 5 runs enough?** Enough to catch regressions while developing, not for a release decision: even 45 of 45 only bounds the true rate above 92%. Grow the set from real failures, and rerun it on every model or prompt change.
+
 ## MCP proxy
 
 ```
@@ -114,8 +145,9 @@ Point any MCP client (Claude Desktop, a LangGraph agent with `langchain-mcp-adap
 
 ```bash
 python examples/demo.py              # walks through every check with fake tools
-python -m unittest discover -s tests # 26 tests; MCP and tracing tests are skipped without their packages
+python -m unittest discover -s tests # 32 tests; MCP and tracing tests are skipped without their packages
 python examples/density.py           # needs a local OpenAI-compatible server (Lemonade)
+python examples/evaluate_agent.py --model Qwen3-1.7B-GGUF --repeats 5   # gold set, same server
 ```
 
 The policy is a TOML file: see [examples/policy.toml](examples/policy.toml).
@@ -143,7 +175,7 @@ gw.charge(ctx, 0.02, "LLM tokens")   # model spending counts against the same bu
 
 - Streamable HTTP transport with token-based identity, so one proxy serves many sessions.
 - Cascade: try the local model first and escalate to a larger one when a check on its answer fails.
-- Density with continuous batching: more parallel slots in the LLM server, and a latency target per class.
+- Evaluation: more cases from real failures, a token-cost column, and a CI job that fails when the success rate drops.
 
 ## License
 

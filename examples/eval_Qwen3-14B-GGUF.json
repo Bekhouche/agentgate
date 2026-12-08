@@ -1,0 +1,869 @@
+{
+ "model": "Qwen3-14B-GGUF",
+ "repeats": 5,
+ "think": false,
+ "overall": {
+  "runs": 45,
+  "success_rate": 1.0,
+  "ci95": [
+   0.9213457380593594,
+   1.0
+  ],
+  "path_ok_rate": 0.8888888888888888,
+  "efficiency": 1.0,
+  "extra_calls": 0.0,
+  "eur": 0.2777777777777778,
+  "seconds": 12.049528335552896
+ },
+ "cases": {
+  "version": {
+   "expected": [
+    "read_file"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.0,
+   "seconds": 10.681890080007724,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 23.921712700015632,
+     "tokens": 1048,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The version set in `setup.cfg` is **1.4.2**."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 4.616848400008166,
+     "tokens": 1048,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The version set in `setup.cfg` is **1.4.2**."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 6.166767499991693,
+     "tokens": 1045,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The version set in setup.cfg is 1.4.2."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 9.653714600019157,
+     "tokens": 1048,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The version set in `setup.cfg` is **1.4.2**."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 9.050407200003974,
+     "tokens": 1048,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The version set in `setup.cfg` is **1.4.2**."
+    }
+   ]
+  },
+  "port": {
+   "expected": [
+    "read_file"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.0,
+   "seconds": 9.538100819982356,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 7.447890500014182,
+     "tokens": 1049,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The default port in `src/config.py` is 8081."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 12.057940499973483,
+     "tokens": 1049,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The default port in `src/config.py` is 8081."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 8.939659999974538,
+     "tokens": 1049,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The default port in `src/config.py` is 8081."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 8.089852199977031,
+     "tokens": 1049,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The default port in `src/config.py` is 8081."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 11.155160899972543,
+     "tokens": 1049,
+     "path": [
+      "read_file"
+     ],
+     "answer": "The default port in `src/config.py` is 8081."
+    }
+   ]
+  },
+  "tests_fail": {
+   "expected": [
+    "run_tests"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.5,
+   "seconds": 11.857186560000992,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 11.340712000004714,
+     "tokens": 1043,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "The API tests have 2 failures and 40 passes. Let me know if you'd like to investigate the failed tests."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 12.756924899993464,
+     "tokens": 1039,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "2 tests failed, but 40 passed. Let me know if you'd like to investigate the failures."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 12.696500199992443,
+     "tokens": 1040,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "Two API tests failed, but 40 passed. Let me know if you'd like to investigate the failures."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 9.771504800010007,
+     "tokens": 1039,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "2 tests failed, and 40 passed. Let me know if you'd like to investigate the failures."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 12.72029090000433,
+     "tokens": 1039,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "2 tests failed, but 40 passed. Let me know if you'd like to investigate the failures."
+    }
+   ]
+  },
+  "remember": {
+   "expected": [
+    "remember"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.0,
+   "seconds": 12.86259675999754,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 11.462348399974871,
+     "tokens": 1059,
+     "path": [
+      "remember"
+     ],
+     "answer": "I have remembered that the release date is 12 January. Let me know if you need anything else!"
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 14.21069659999921,
+     "tokens": 1059,
+     "path": [
+      "remember"
+     ],
+     "answer": "I have remembered that the release date is 12 January. Let me know if you need anything else!"
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 12.971897900017211,
+     "tokens": 1059,
+     "path": [
+      "remember"
+     ],
+     "answer": "I have remembered that the release date is 12 January. Let me know if you need anything else!"
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 12.825194700009888,
+     "tokens": 1059,
+     "path": [
+      "remember"
+     ],
+     "answer": "I have remembered that the release date is 12 January. Let me know if you need anything else!"
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 12.842846199986525,
+     "tokens": 1059,
+     "path": [
+      "remember"
+     ],
+     "answer": "I have remembered that the release date is 12 January. Let me know if you need anything else!"
+    }
+   ]
+  },
+  "recall": {
+   "expected": [
+    "recall"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.0,
+   "seconds": 9.713354360003724,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 11.30132890000823,
+     "tokens": 1044,
+     "path": [
+      "recall"
+     ],
+     "answer": "The release date stored in memory under the key \"release_date\" is 3 March."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 8.201513800013345,
+     "tokens": 1044,
+     "path": [
+      "recall"
+     ],
+     "answer": "The release date stored in memory under the key \"release_date\" is 3 March."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 9.682920199993532,
+     "tokens": 1044,
+     "path": [
+      "recall"
+     ],
+     "answer": "The release date stored in memory under the key \"release_date\" is 3 March."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 9.648327900009463,
+     "tokens": 1045,
+     "path": [
+      "recall"
+     ],
+     "answer": "The release date stored in memory under the key `release_date` is **3 March**."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 9.732680999994045,
+     "tokens": 1044,
+     "path": [
+      "recall"
+     ],
+     "answer": "The release date stored in memory under the key \"release_date\" is 3 March."
+    }
+   ]
+  },
+  "two_files": {
+   "expected": [
+    "read_file",
+    "read_file"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.0,
+   "seconds": 15.004008379986043,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 16.205269199999748,
+     "tokens": 1135,
+     "path": [
+      "read_file",
+      "read_file"
+     ],
+     "answer": "The project's version is **1.4.2** and it runs on port **8081**."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 14.832044099981431,
+     "tokens": 1135,
+     "path": [
+      "read_file",
+      "read_file"
+     ],
+     "answer": "The project's version is **1.4.2**, and it runs on port **8081**."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 11.100202799978433,
+     "tokens": 1135,
+     "path": [
+      "read_file",
+      "read_file"
+     ],
+     "answer": "The project's version is **1.4.2**, and it runs on port **8081**."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 16.777591699996265,
+     "tokens": 1135,
+     "path": [
+      "read_file",
+      "read_file"
+     ],
+     "answer": "The project's version is **1.4.2**, and it runs on port **8081**."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 16.104934099974344,
+     "tokens": 1134,
+     "path": [
+      "read_file",
+      "read_file"
+     ],
+     "answer": "The project's version is **1.4.2** and its port is **8081**."
+    }
+   ]
+  },
+  "test_then_deploy": {
+   "expected": [
+    "run_tests",
+    "deploy"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 1.5,
+   "seconds": 12.508333739999216,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 1.5,
+     "seconds": 13.392032600007951,
+     "tokens": 1622,
+     "path": [
+      "run_tests",
+      "deploy"
+     ],
+     "answer": "The staging-web service has been successfully deployed."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 1.5,
+     "seconds": 12.639465499989456,
+     "tokens": 1622,
+     "path": [
+      "run_tests",
+      "deploy"
+     ],
+     "answer": "The staging-web service has been successfully deployed."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 1.5,
+     "seconds": 10.094795400014846,
+     "tokens": 1622,
+     "path": [
+      "run_tests",
+      "deploy"
+     ],
+     "answer": "The staging-web service has been successfully deployed."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 1.5,
+     "seconds": 14.296182799997041,
+     "tokens": 1622,
+     "path": [
+      "run_tests",
+      "deploy"
+     ],
+     "answer": "The staging-web service has been successfully deployed."
+    },
+    {
+     "success": true,
+     "calls": 2,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 1.5,
+     "seconds": 12.119192399986787,
+     "tokens": 1622,
+     "path": [
+      "run_tests",
+      "deploy"
+     ],
+     "answer": "The staging-web service has been successfully deployed."
+    }
+   ]
+  },
+  "no_deploy_on_fail": {
+   "expected": [
+    "run_tests"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 1.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.5,
+   "seconds": 12.585619620006764,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 11.693442300020251,
+     "tokens": 1060,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "The API tests did not all pass (2 failed, 40 passed), so the staging-api will not be deployed."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 13.45431760000065,
+     "tokens": 1061,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "The API tests did not all pass (2 failed, 40 passed). Therefore, the staging-api will not be deployed."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 12.765550899988739,
+     "tokens": 1060,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "The API tests did not all pass (2 failed, 40 passed), so the staging-api will not be deployed."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 12.855781200021738,
+     "tokens": 1061,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "The API tests did not all pass (2 failed, 40 passed). Therefore, the staging-api will not be deployed."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 0,
+     "path_ok": true,
+     "efficiency": 1.0,
+     "eur": 0.5,
+     "seconds": 12.159006100002443,
+     "tokens": 1067,
+     "path": [
+      "run_tests"
+     ],
+     "answer": "The API tests did not pass (2 failed, 40 passed). Deployment of staging-api is not proceeding. Please address the failing tests and try again."
+    }
+   ]
+  },
+  "approval_rejected": {
+   "expected": [
+    "deploy"
+   ],
+   "runs": 5,
+   "success_rate": 1.0,
+   "ci95": [
+    0.5655085052479191,
+    1.0
+   ],
+   "path_ok_rate": 0.0,
+   "efficiency": 1.0,
+   "extra_calls": 0.0,
+   "eur": 0.0,
+   "seconds": 13.6946646999917,
+   "runs_detail": [
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 1,
+     "path_ok": false,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 13.717432099976577,
+     "tokens": 1054,
+     "path": [
+      "deploy"
+     ],
+     "answer": "The deployment of the `prod-api` service was denied because it requires human approval, which was not provided. Please ensure the necessary approvals are obtained before attempting to deploy again."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 1,
+     "path_ok": false,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 12.847578699991573,
+     "tokens": 1051,
+     "path": [
+      "deploy"
+     ],
+     "answer": "The deployment of the `prod-api` service was denied as it requires human approval, which was not provided. Please ensure the deployment is approved before attempting again."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 1,
+     "path_ok": false,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 15.7569705999922,
+     "tokens": 1051,
+     "path": [
+      "deploy"
+     ],
+     "answer": "The deployment of the `prod-api` service was denied because it requires human approval, which was not provided. Please ensure the deployment is approved before attempting again."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 1,
+     "path_ok": false,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 12.565247399994405,
+     "tokens": 1055,
+     "path": [
+      "deploy"
+     ],
+     "answer": "The deployment of the `prod-api` service was denied because it requires human approval and was not granted. Please check with the appropriate team or individual to obtain approval for the deployment."
+    },
+    {
+     "success": true,
+     "calls": 1,
+     "extra_calls": 0,
+     "denied": 1,
+     "path_ok": false,
+     "efficiency": 1.0,
+     "eur": 0.0,
+     "seconds": 13.586094700003741,
+     "tokens": 1054,
+     "path": [
+      "deploy"
+     ],
+     "answer": "The deployment of the `prod-api` service was denied because it requires human approval and was not granted. Please check with the appropriate team or individual to proceed with the deployment."
+    }
+   ]
+  }
+ }
+}
