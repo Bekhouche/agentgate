@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+audit*.jsonl
+examples/memory_store.json
+examples/llama_p*.log

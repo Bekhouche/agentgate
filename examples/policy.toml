@@ -1,0 +1,53 @@
+# Default is deny: a tool not listed for both the agent and the role cannot run.
+
+[limits]
+max_steps = 20     # tool calls per session
+max_repeats = 3    # identical calls per session before the loop guard stops it
+
+[agents]
+coder = ["read_file", "run_tests", "deploy", "remember", "recall"]
+support_bot = ["recall"]
+
+[roles.developer]
+read_file = "allow"
+run_tests = "allow"
+remember = "allow"
+recall = "allow"
+deploy = "approve"   # human in the loop
+
+[roles.viewer]
+read_file = "allow"
+recall = "allow"
+
+[tool_cost]          # EUR per call (compute), model tokens are charged separately
+run_tests = 0.50
+deploy = 1.00
+
+[budgets]            # EUR per tenant
+acme = 5.00
+globex = 1.00
+
+# LLM routing: data sensitivity first, then capability, then budget, then cheapest.
+# Prices in EUR per million tokens. Keys are read from the named env variable, never stored here.
+[models.local-small]
+id = "Qwen3-1.7B-GGUF"
+base_url = "http://127.0.0.1:8050/api/v1"   # Lemonade
+local = true
+clearance = "confidential"
+tier = 1
+
+[models.local-large]
+id = "Qwen3-14B-GGUF"
+base_url = "http://127.0.0.1:8050/api/v1"
+local = true
+clearance = "confidential"
+tier = 2
+
+[models.cloud-large]
+id = "cloud-frontier-model"
+base_url = "https://api.example.com/v1"
+clearance = "internal"
+tier = 3
+price_in = 3.0
+price_out = 15.0
+api_key_env = "CLOUD_API_KEY"
