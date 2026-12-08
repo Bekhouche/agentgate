@@ -130,3 +130,7 @@ gw.charge(ctx, 0.02, "LLM tokens")   # model spending counts against the same bu
 - Streamable HTTP transport with token-based identity, so one proxy serves many sessions.
 - Cascade: try the local model first and escalate to a larger one when a check on its answer fails.
 - Density with continuous batching: more parallel slots in the LLM server, and a latency target per class.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
