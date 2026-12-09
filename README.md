@@ -1,5 +1,7 @@
 # agentgate
 
+[![tests](https://github.com/Bekhouche/agentgate/actions/workflows/tests.yml/badge.svg)](https://github.com/Bekhouche/agentgate/actions/workflows/tests.yml)
+
 A small governance gateway for AI agents. Every tool call an agent makes goes through one function, which checks identity, permissions, loops and budget, asks a human when the action is risky, and writes a tamper-evident audit record. The same audit record is used to evaluate agents: did they succeed, and did they take the expected path.
 
 The core needs only the Python 3.11+ standard library. Optional: the MCP Python SDK for the proxy (`pip install "mcp<2"`) and OpenTelemetry for tracing (`pip install opentelemetry-sdk`).
@@ -145,7 +147,7 @@ Point any MCP client (Claude Desktop, a LangGraph agent with `langchain-mcp-adap
 
 ```bash
 python examples/demo.py              # walks through every check with fake tools
-python -m unittest discover -s tests # 32 tests; MCP and tracing tests are skipped without their packages
+python -m unittest discover -s tests # 32 tests, also run by CI on every push; MCP and tracing tests are skipped without their packages
 python examples/density.py           # needs a local OpenAI-compatible server (Lemonade)
 python examples/evaluate_agent.py --model Qwen3-1.7B-GGUF --repeats 5   # gold set, same server
 ```
